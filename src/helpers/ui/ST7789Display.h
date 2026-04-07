@@ -5,6 +5,7 @@
 #include <SPI.h>
 #include <Adafruit_GFX.h>
 #include "ST7789Spi.h"
+#include <target.h>
 
 class ST7789Display : public DisplayDriver {
   ST7789Spi display;

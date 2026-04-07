@@ -214,7 +214,7 @@ void setup() {
   #error "need to define filesystem"
 #endif
 
-  sensors.begin();
+  // sensors.begin();
 
 #ifdef DISPLAY_CLASS
   ui_task.begin(disp, &sensors, the_mesh.getNodePrefs());  // still want to pass this in as dependency, as prefs might be moved
@@ -223,7 +223,7 @@ void setup() {
 
 void loop() {
   the_mesh.loop();
-  sensors.loop();
+  // sensors.loop();
 #ifdef DISPLAY_CLASS
   ui_task.loop();
 #endif
