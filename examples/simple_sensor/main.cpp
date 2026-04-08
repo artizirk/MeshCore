@@ -15,7 +15,7 @@ public:
 
 protected:
   /* ========================== custom logic here ========================== */
-  Trigger low_batt, critical_batt;
+  Trigger low_batt, critical_batt, fake_alert;
   TimeSeriesData  battery_data;
 
   void onSensorDataRead() override {
@@ -35,6 +35,11 @@ protected:
     if (strcmp(command, "magic") == 0) {    // example 'custom' command handling
       strcpy(reply, "**Magic now done**");
       return true;   // handled
+    }
+    if (strcmp(command, "alert") == 0) {
+      strcpy(reply, "Alert!");
+      alertIf(true, fake_alert, LOW_PRI_ALERT, "Fake alert triggered");
+      return true;
     }
     return false;  // not handled
   }

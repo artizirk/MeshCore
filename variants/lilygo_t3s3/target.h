@@ -12,10 +12,31 @@
   #include <helpers/ui/MomentaryButton.h>
 #endif
 
-extern ESP32Board board;
+class LilygoT3S3Board : public ESP32Board {
+public:
+  void setGpio(uint32_t values) override {
+    // set led values
+    // digitalWrite(PIN_USER_BTN, values & 1);
+  }
+
+  uint32_t getGpio() override {
+    // get led value
+    return digitalRead(PIN_USER_BTN);
+  }
+};
+
+class LilygoT3S3SensorManager : public SensorManager {
+public:
+  bool querySensors(uint8_t requester_permissions, CayenneLPP &telemetry) override {
+    telemetry.addDigitalInput(TELEM_CHANNEL_SELF, digitalRead(PIN_USER_BTN));
+    return true;
+  }
+};
+
+extern LilygoT3S3Board board;
 extern WRAPPER_CLASS radio_driver;
 extern AutoDiscoverRTCClock rtc_clock;
-extern SensorManager sensors;
+extern LilygoT3S3SensorManager sensors;
 
 #ifdef DISPLAY_CLASS
   extern DISPLAY_CLASS display;
